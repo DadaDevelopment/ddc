@@ -1,6 +1,6 @@
 # ddc
 
-The Dada Cloud CLI. One binary, two jobs: deploy an app, and run the agent a
+The Dada Cloud CLI (https://cloud.dada-tuda.ru). One binary, two jobs: deploy an app, and run the agent a
 repo describes.
 
 ```
