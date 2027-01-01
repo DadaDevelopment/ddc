@@ -155,3 +155,16 @@ procedures, conversation state), not the bare agent. The address must answer
 
 The eval runner, its cases and the judge live in the agent repo, next to the
 agent they belong to.
+
+## ddc link
+
+Даёт программе на вашем компьютере публичный адрес. Портов на роутере открывать не нужно.
+
+```bash
+ddc link 2283 --name foto            # пока команда работает
+ddc link 2283 --name foto --service  # и после перезагрузки (Linux, macOS)
+ddc link list
+ddc link rm foto
+```
+
+По этому адресу программу увидит любой в интернете: её защищает только её собственный вход.
