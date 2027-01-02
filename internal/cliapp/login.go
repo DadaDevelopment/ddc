@@ -67,6 +67,9 @@ func Login(ctx context.Context, cfg Config, out io.Writer) error {
 // cached or the refresh itself fails.
 func TokenSource(cfg Config) func(ctx context.Context) (string, error) {
 	return func(ctx context.Context) (string, error) {
+		if MachineCredentialsPresent() {
+			return machineTokenSource(ctx, cfg)
+		}
 		tok, ok, err := auth.LoadToken()
 		if err != nil {
 			return "", err

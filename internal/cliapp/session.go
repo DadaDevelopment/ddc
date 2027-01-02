@@ -18,6 +18,9 @@ func httpClient() *http.Client {
 // refreshed, it runs the browser sign-in inline instead of failing with
 // "run ddc login" - one command, not error then login then retry.
 func EnsureLoggedIn(ctx context.Context, cfg Config, out io.Writer) error {
+	if MachineCredentialsPresent() {
+		return nil
+	}
 	tok, ok, err := auth.LoadToken()
 	if err != nil {
 		return err

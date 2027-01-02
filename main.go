@@ -15,6 +15,7 @@ import (
 	"time"
 
 	"github.com/dada-tuda/ddc/internal/cliapp"
+	"github.com/dada-tuda/ddc/internal/version"
 )
 
 func usage() {
@@ -85,6 +86,10 @@ func main() {
 			os.Exit(1)
 		}
 	case "link":
+		if wantsHelp(os.Args[2:]) {
+			fmt.Println(linkUsage)
+			return
+		}
 		opts, err := parseLinkArgs(os.Args[2:])
 		if err != nil {
 			fmt.Fprintln(os.Stderr, "error:", err)
@@ -106,6 +111,8 @@ func main() {
 		}
 	case "-h", "--help", "help":
 		usage()
+	case "-v", "--version", "version":
+		fmt.Println("ddc " + version.Version)
 	default:
 		fmt.Fprintf(os.Stderr, "unknown command %q\n\n", os.Args[1])
 		usage()
