@@ -23,6 +23,7 @@ func usage() {
 	fmt.Fprintln(os.Stderr, "commands:")
 	fmt.Fprintln(os.Stderr, "  login            sign in via your browser (device code flow)")
 	fmt.Fprintln(os.Stderr, "  deploy [dir]     package and deploy dir (default: current directory)")
+	fmt.Fprintln(os.Stderr, "  link <port>      give a program on this computer a public address, add --name")
 	fmt.Fprintln(os.Stderr, "  agent <action>   run the agent described by this repo's .dada/agent.json")
 	fmt.Fprintln(os.Stderr, "")
 	fmt.Fprintln(os.Stderr, "flags for deploy:")
@@ -80,6 +81,21 @@ func main() {
 			os.Exit(2)
 		}
 		if err := cliapp.Deploy(ctx, cfg, opts, os.Stdin, os.Stdout); err != nil {
+			fmt.Fprintln(os.Stderr, "error:", err)
+			os.Exit(1)
+		}
+	case "link":
+		opts, err := parseLinkArgs(os.Args[2:])
+		if err != nil {
+			fmt.Fprintln(os.Stderr, "error:", err)
+			os.Exit(2)
+		}
+		if opts.Action == "run" {
+			err = cliapp.RunLinkService(ctx, opts.Name, os.Stdout)
+		} else {
+			err = cliapp.Link(ctx, cfg, opts, os.Stdout)
+		}
+		if err != nil {
 			fmt.Fprintln(os.Stderr, "error:", err)
 			os.Exit(1)
 		}
