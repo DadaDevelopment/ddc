@@ -15,3 +15,9 @@ func TestParseLinkArgs(t *testing.T) {
 		t.Fatal("a link without a name was accepted")
 	}
 }
+
+func TestLinkHelp(t *testing.T) {
+	if !wantsHelp([]string{"--help"}) || !wantsHelp([]string{"2283", "-h"}) || wantsHelp([]string{"2283", "--name", "foto"}) {
+		t.Fatal("wrong reading of --help")
+	}
+}

@@ -1,6 +1,10 @@
 package cliapp
 
-import "testing"
+import (
+	"context"
+	"io"
+	"testing"
+)
 
 func TestMachineCredentialsPresent(t *testing.T) {
 	cases := []struct {
@@ -23,5 +27,18 @@ func TestMachineCredentialsPresent(t *testing.T) {
 				t.Fatalf("MachineCredentialsPresent() = %v, want %v", got, tc.want)
 			}
 		})
+	}
+}
+
+func TestMachineTokenReplacesTheBrowserSignIn(t *testing.T) {
+	t.Setenv("HOME", t.TempDir())
+	t.Setenv("XDG_CONFIG_HOME", t.TempDir())
+	t.Setenv("DDC_TOKEN", "machine")
+	cfg := Config{Issuer: "http://127.0.0.1:1"}
+	if err := EnsureLoggedIn(context.Background(), cfg, io.Discard); err != nil {
+		t.Fatalf("EnsureLoggedIn() = %v, want no sign-in", err)
+	}
+	if got, err := TokenSource(cfg)(context.Background()); err != nil || got != "machine" {
+		t.Fatalf("TokenSource() = %q, %v, want the machine token", got, err)
 	}
 }

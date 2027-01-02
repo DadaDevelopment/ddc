@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"slices"
 	"strings"
 
 	"github.com/dada-tuda/ddc/internal/cliapp"
@@ -9,7 +10,14 @@ import (
 
 const linkUsage = "usage: ddc link <port|host:port> --name <name> [--project <p>] [--service]\n" +
 	"       ddc link list\n" +
-	"       ddc link rm <name>"
+	"       ddc link rm <name>\n\n" +
+	"  --service   keep the link working in the background and after a reboot\n" +
+	"  --project   the project that holds the link\n\n" +
+	"On a computer without a browser set DDC_TOKEN, or open the printed address on any other device."
+
+func wantsHelp(args []string) bool {
+	return slices.ContainsFunc(args, func(a string) bool { return a == "-h" || a == "--help" })
+}
 
 // parseLinkArgs reads everything after `ddc link`.
 func parseLinkArgs(args []string) (cliapp.LinkOptions, error) {
